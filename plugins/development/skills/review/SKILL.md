@@ -34,12 +34,8 @@ description: 作業ブランチの変更やPRをレビューしてほしいと�
 
 ## /code-review の対象
 
-- PR: PR番号を引数に足す（PR#123 なら `123`）。
-- ローカル: `origin/<base>...HEAD` を引数に足す。この差分が空なら、何も呼ばず、指摘事項なしとして終了する。
-- ローカルのbaseは、先に `git fetch origin` で最新にしたうえで、次の順で決める。
-  1. ユーザーが明示したブランチ
-  2. stacked PRの親ブランチ（積み上げ中と分かるときは、親をユーザーに確認して使う）
-  3. デフォルトブランチ（`gh repo view --json defaultBranchRef -q .defaultBranchRef.name`）
+- PR: PR番号を引数に足す。
+- ローカル: `origin/<base>...HEAD` を引数に足す（baseはprecheckで決めたもの）。
 
 # 実施中の決まり
 
