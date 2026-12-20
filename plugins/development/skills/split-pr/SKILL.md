@@ -22,11 +22,11 @@ git branch --show-current && git rev-parse HEAD && git status --porcelain
 gh stack --version
 ```
 
-次のどれかなら、停止して伝える: 今のブランチが `headRefName` でないか、HEADが `headRefOid` と違う（勝手にcheckoutしない）／未コミットの変更がある（Step 5で `git reset --hard` するため）／`gh stack` が無い（`gh extension install github/gh-stack`）。stackの途中のPRなら、上下のPRをたどって形を調べる（`references/recovery.md`）。
+次のどれかなら、停止して伝える: 今のブランチが `headRefName` でないか、HEADが `headRefOid` と違う（勝手にcheckoutしない）／未コミットの変更がある（Step 5で `git reset --hard` するため）／`gh stack` が無い（`gh extension install github/gh-stack`）。すでにstackの途中のPRなら、上下のPRをたどって形を調べる（`references/recovery.md`）。
 
 ## Step 3: 分け方を決める
 
-分岐点（`git merge-base origin/<baseRefName> HEAD`）より後のコミットを、下から順に、目安に収まるだけまとめて区切る。**目安は、プラグインのルートの `review-rules.md` を読み、測り方は `review` の `references/prepare.md` の手順（`diff-size.sh`）に従う**（書き写さない）。数えないテストのファイルは、`review` と同じ手順（`git -c core.quotepath=false diff --name-status -M`。リネームは新旧両方のパス）で全体で1回決め、区切りの測定にも渡す。分け方を示すときは、数えなかったファイルと判断できなかったファイル（テストかを聞く）を添える。
+分岐点（`git merge-base origin/<baseRefName> HEAD`）より後のコミットを、下から順に、目安に収まるだけまとめて区切る。**目安は、プラグインのルートの `review-rules.md` を読み、測り方は `review` の `references/prepare.md` の手順（`diff-size.sh`）に従う**（書き写さない）。数えないテストのファイルは、`review` と同じ手順（`git -c core.quotepath=false diff --name-status -M`。リネームは新旧両方のパス）で全体で1回決め、区切りの測定にも同じものを渡す。分け方を示すときは、数えなかったファイルと判断できなかったファイル（テストかを聞く）を添える。
 
 測れなければ2回までリトライし、駄目ならブランチもPRも変えずに停止して理由を伝える（目安内か分からないまま分けない）。
 
