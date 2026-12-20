@@ -9,13 +9,7 @@ description: プロジェクトでテストを書き始める前、または対�
 
 ## Step 1: テストフレームワークの検出またはインストール
 
-プロジェクトのエコシステムに合った手がかりを使って、既存のテストフレームワークの有無を確認する（網羅的ではない — 記載のないエコシステムでは判断で補う）:
-
-- Node/TS: `package.json`の`devDependencies`に`vitest`、`jest`、`mocha`、`node:test`の利用があるか。
-- Python: `pyproject.toml`、`requirements*.txt`に`pytest`/`unittest`があるか、既存の`test_*.py`ファイルがあるか。
-- Go: 標準の`testing`パッケージ — Goプロジェクトはほぼ常にこれを持っている。`*_test.go`ファイルが存在するか、作成可能かを確認すればよい。
-- Rust: 標準の`cargo test` — `tests/`ディレクトリまたは`#[test]`の利用が可能であることを確認する。
-- Java/Kotlin: `pom.xml`/`build.gradle`のJUnit。
+プロジェクトのエコシステムに合った手がかりを使って、既存のテストフレームワークの有無を確認する（網羅的ではない — 記載のないエコシステムでは判断で補う）。手がかりの一覧は `references/ecosystems.md` の「テストフレームワーク」を読んで従う。
 
 見つかった場合: Step 2へ進む。
 
@@ -25,11 +19,7 @@ description: プロジェクトでテストを書き始める前、または対�
 
 ミューテーションテストは、コードに意図的に小さなバグ（「ミュータント」）を注入し、テストスイートがそれを検知できるかを確認する。これは、テストが単に存在しているだけでなく実際に何かをアサートしていることを示す唯一の信頼できるシグナルである。
 
-- Node/TS: Stryker（`@stryker-mutator/core`）。
-- Python: `mutmut`または`cosmic-ray`。
-- Rust: `cargo-mutants`。
-- Go: `go-mutesting`。
-- Java: PIT（`pitest`）。
+ミューテーションテストツールの候補は `references/ecosystems.md` の「ミューテーションテストツール」を読んで従う。
 
 見つかった場合（設定ファイルまたは依存関係が既に存在する）: Step 3へ進む。
 
