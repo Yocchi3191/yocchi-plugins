@@ -1,6 +1,6 @@
 # ラベルの確認と付与
 
-使うラベル（`enhancement` / `bug`）がリポジトリにあるかを確認する。
+使うラベル（`enhancement` / `bug`）がリポジトリに無いときは、次を確認する。
 
 ```bash
 gh label list --json name -q '.[].name'
