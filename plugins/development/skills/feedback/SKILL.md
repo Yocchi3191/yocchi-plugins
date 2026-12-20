@@ -35,44 +35,8 @@ gh issue list --repo Yocchi3191/yocchi-plugins --search "<keywords>" --state all
 
 ## Step 4: ラベルを用意する
 
-種別ごとに専用ラベルを分け、`機能要望`と`使い勝手の不満`が同じラベルに埋もれて見分けられなくならないようにする:
-
-- バグ → `feedback` + `bug`
-- 機能要望 → `feedback` + `enhancement`
-- 使い勝手の不満 → `feedback` + `usability`
-
-`bug`・`enhancement` は標準ラベルとして通常存在する。`feedback`・`usability` は存在しない場合が多いので、なければ先に作る:
-
-```bash
-gh label create feedback --repo Yocchi3191/yocchi-plugins --color "c5def5" --description "developmentプラグイン利用者からのフィードバック"
-gh label create usability --repo Yocchi3191/yocchi-plugins --color "fef2c0" --description "使い勝手・体験に関する指摘"
-```
-
-すでに存在する場合はこのコマンドはエラーになるだけなので無視してよい。
+`references/labels.md`（このskillのディレクトリ内）を読んで従う。
 
 ## Step 5: 起票する
 
-タイトルの先頭に種別プレフィックス（`[バグ]` / `[機能要望]` / `[使い勝手]`）を付け、一覧（`gh issue list`など）で種別が一目でわかるようにする。
-
-新規issue:
-
-```bash
-gh issue create --repo Yocchi3191/yocchi-plugins \
-  --title "[バグ|機能要望|使い勝手] <title>" \
-  --body "$(cat <<'EOF'
-<issue-template.md を埋めた本文>
-EOF
-)" \
-  --label feedback --label <bug|enhancement|usability>
-```
-
-既存issueへの追記（Step 2で選ばれた場合）:
-
-```bash
-gh issue comment <N> --repo Yocchi3191/yocchi-plugins --body "$(cat <<'EOF'
-<今回のフィードバック内容>
-EOF
-)"
-```
-
-作成・コメント後、issueのURLを伝えて完了。
+`references/create-issue.md`（このskillのディレクトリ内）を読んで従う。
