@@ -2,7 +2,6 @@ Step 2（コミット）とStep 3（base決定・push）の手順。
 
 ### コミット
 
-
 pathspecはリポジトリルート基準（`:/`・`:(top,...)`）で書く。`<adr-path>` が無ければ除外を省く。
 
 ```bash
@@ -20,9 +19,7 @@ git commit -m "<推定したメッセージ>"
 
 `--stat` ではなくdiff全体を読む（大きすぎるときだけ `--stat`）。書くのは「何が変わったか」で、なぜ変えたかはPR本文の役割。
 
-
 ### base決定とpush
-
 
 baseは次の順で決める。
 
@@ -37,4 +34,3 @@ pushの前に、送るものがあるか確かめる: `git rev-list --count '@{u
 ```bash
 git push -u origin <head-branch>
 ```
-
