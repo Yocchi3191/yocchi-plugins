@@ -17,65 +17,19 @@ headは現在のブランチ（`git branch --show-current`）。空（detached H
 
 ## Step 2: 未コミットの変更をコミットする
 
-pathspecはリポジトリルート基準（`:/`・`:(top,...)`）で書く。`<adr-path>` が無ければ除外を省く。
-
-```bash
-git status --porcelain -- ':/' ':(top,exclude)<adr-path>'
-```
-
-- **出力なし:** コミット対象なし。Step 3へ進む。**空コミットは絶対に作らない。**
-- **出力あり:** ADRメモ以外をすべてstageし、変更内容から推定したメッセージでコミットする。**メッセージをユーザーに尋ねない。**
-
-```bash
-git add -A -- ':/' ':(top,exclude)<adr-path>'
-git diff --cached
-git commit -m "<推定したメッセージ>"
-```
-
-`--stat` ではなくdiff全体を読む（大きすぎるときだけ `--stat`）。書くのは「何が変わったか」で、なぜ変えたかはPR本文の役割。
+`references/commit-push.md` の「コミット」を読んで従う。
 
 ## Step 3: baseブランチを決めてpushする
 
-baseは次の順で決める。
-
-1. ユーザーが明示したブランチ
-2. stacked PRの積み上げ元の親ブランチ（ユーザーが親PR・親ブランチに触れたとき。親をユーザーに確認する。分からなければ3へ）
-3. リポジトリのデフォルトブランチ（`gh repo view --json defaultBranchRef -q .defaultBranchRef.name`）
-
-headがbaseそのものなら、submitする対象が無いと伝えて停止する。
-
-pushの前に、送るものがあるか確かめる: `git rev-list --count '@{u}' 2>/dev/null && git rev-list --count '@{u}..HEAD'`。最初のコマンドが失敗（upstream未設定）ならpushする。2番目が `0` ならpushしない。それ以外はpushする。
-
-```bash
-git push -u origin <head-branch>
-```
+`references/commit-push.md` の「base決定とpush」を読んで従う。
 
 ## Step 4: テンプレートを埋めてDraft PRを作成する
 
-同じディレクトリの `pr-template.md` を読み、プレースホルダを埋める。PR本文の構造と各欄の埋め方は、テンプレートの注釈だけを正とし、ここに重ねて書かない。作業メモの文面はそのまま貼らず、該当欄に合う形に整理する。
-
-- **issue番号:** 渡されていれば `Closes #<N>` を残し、`gh issue view <N> --json title,body` で本文を取得する（タイトルと、REQの突き合わせに使う）。取得に失敗したら、`gh pr create` の前に停止し、PRはまだ無い（コミット・pushは済み）と伝える。渡されていなければ、その行ごと削除する（エラーにしない）
-- **差分:** `git fetch origin <base-branch>` のうえで `git diff origin/<base-branch>...HEAD`
-- **PRタイトル:** 要約、またはissueのタイトルから導く
-
-本文はバッククォートや引用符を含みうるので、シェルに埋め込まず、リポジトリ外の一時ファイルに書いて渡す。
-
-```bash
-gh pr create --draft --base <base-branch> --title "<title>" --body-file <一時ファイル>
-```
-
-作成後、一時ファイルを削除し、PRのURLを報告する。**`gh pr ready` は絶対に実行しない**（レビュー可能状態への変換は人間が行う）。`gh pr create` が失敗したら、Step 5へ進まず停止する（ADRメモの内容がPRに残らないまま消さないため）。
+`references/pr-create.md` の「Draft PR作成」を読んで従う。
 
 ## Step 5: ADRメモを削除する（PR作成に成功した場合のみ）
 
-ADRメモが無ければスキップする。内容はPR本文に残ったので削除する。gitで追跡されているかで扱いが変わる:
-
-```bash
-git ls-files --error-unmatch -- ':(top)<adr-path>'
-```
-
-- **失敗（未追跡）:** ファイルを削除するだけ
-- **成功（追跡済み）:** 削除をコミットしてpushする（`git rm -f -- ':(top)<adr-path>'`、メッセージ「ADRメモを削除（内容はPR本文に展開済み）」、`git push`）
+`references/pr-create.md` の「ADRメモ削除」を読んで従う。
 
 ## Step 6: レビューへ引き継ぐ
 
