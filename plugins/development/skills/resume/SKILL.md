@@ -28,11 +28,11 @@ gh pr list --head "$(git branch --show-current)" --state all --json number,title
 
 ## Step 2: 状態を集める
 
-手順は [references/collect.md](references/collect.md) に従う。
+手順は [references/collect.md](references/collect.md) を読んで従う。
 
 ## Step 3: 食い違いを探す
 
-手順は [references/mismatch.md](references/mismatch.md) に従う。
+手順は [references/mismatch.md](references/mismatch.md) を読んで従う。
 
 ## Step 4: 報告する
 

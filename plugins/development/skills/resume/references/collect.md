@@ -1,7 +1,5 @@
 # Step 2: 状態を集める
 
-# Step 2: 状態を集める
-
 読み取り専用で、次を集める。取得できないものは「分からない」として扱い、推測で埋めない。
 
 - **git:** 先に `git fetch` でリモートの参照を最新にする。その上で、未コミットの変更（`git status --short`）、デフォルトブランチからの差（`git log --oneline origin/<default>..HEAD`）、リモートとの差（`git rev-list --left-right --count '@{u}...HEAD'`。upstreamが無くて失敗したら、未pushとして扱う）
