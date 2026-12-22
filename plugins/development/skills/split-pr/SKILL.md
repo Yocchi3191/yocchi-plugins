@@ -1,6 +1,6 @@
 ---
 name: split-pr
-description: 大きすぎるPRを、GitHubのstacked PRに分割したいときに使う — 例:「PR #40を分割して」「split-pr 40」。元のPRのコミットを、レビュー規約（review-rules.md）の目安に収まる区切りで分け、元のPRを一番下にしたstack（A ← B ← C）にする。元のブランチは履歴を書き換えてforce pushし、新しいPRはDraftで作ってレビューにはかけない。コミットの区切りで分けられなければ、分け方をユーザーに聞く。
+description: 大きすぎるPRを、GitHubのstacked PRに分割したいときに使う — 例:「PR #40を分割して」「split-pr 40」。元のPRのコミットを、レビュー規約（review-rules.md）の目安に収まる区切りで分け、元のPRを一番下にしたstack（A ← B ← C）にする。元のブランチは履歴を書き換えてforce pushし、新しいPRはレビューにかけない。コミットの区切りで分けられなければ、分け方をユーザーに聞く。
 ---
 
 # Split PR
@@ -38,4 +38,4 @@ gh stack --version
 
 ## Step 8: 次に進む
 
-`development:review` をAの番号で呼ぶ。新しいPRはレビューにかけず、Draftのまま置く。新しいPRの番号とURLを伝え、レビューは別に頼むよう添える。
+`development:review` をAの番号で呼ぶ。新しいPRはレビューにかけない。新しいPRの番号とURLを伝え、レビューは別に頼むよう添える。

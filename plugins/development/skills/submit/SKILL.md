@@ -1,11 +1,11 @@
 ---
 name: submit
-description: 現在の作業ツリーの変更をコミットしてDraft PRを開きたいときに使う — 例:「submitして」「今の変更をPRにして」。未コミットの変更を推定メッセージでコミットし、head/baseを自動検出してpushし、pr-template.mdからDraft PRを作成する。designのADRメモはPR本文に展開して削除し、implの作業メモは本文の材料にする。PRを作成したら、確認せずに続けてreviewでレビューする。PRをready for reviewにはしない（人間が行う）。
+description: 現在の作業ツリーの変更をコミットしてPRを開きたいときに使う — 例:「submitして」「今の変更をPRにして」。未コミットの変更を推定メッセージでコミットし、head/baseを自動検出してpushし、pr-template.mdからPRを作成する。designのADRメモはPR本文に展開して削除し、implの作業メモは本文の材料にする。PRを作成したら、確認せずに続けてreviewでレビューする。
 ---
 
 # Submit
 
-作業ツリーの内容をDraft PRに変換する。ADRメモと作業メモの細則は `references/memo.md` を読む。
+作業ツリーの内容をPRに変換する。ADRメモと作業メモの細則は `references/memo.md` を読む。
 
 ## Step 1: headブランチとメモを検出する
 
@@ -23,9 +23,9 @@ headは現在のブランチ（`git branch --show-current`）。空（detached H
 
 `references/commit-push.md` の「base決定とpush」を読んで従う。
 
-## Step 4: テンプレートを埋めてDraft PRを作成する
+## Step 4: テンプレートを埋めてPRを作成する
 
-`references/pr-create.md` の「Draft PR作成」を読んで従う。
+`references/pr-create.md` の「PR作成」を読んで従う。
 
 ## Step 5: ADRメモを削除する（PR作成に成功した場合のみ）
 

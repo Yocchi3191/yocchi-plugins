@@ -2,14 +2,14 @@
 
 ## すでにstackの途中のPRの場合（Step 2）
 
-分割してできたBがさらに目安を超えた場合などである。上下のPRをたどる。
+分割してできたBがさらに目安を超えた場合など。上下のPRをたどる。
 
 ```bash
 gh pr list --base <headRefName> --state open --json number,headRefName   # 上のPR
 gh pr list --head <baseRefName> --state open --json number,baseRefName   # 下のPR
 ```
 
-下のPRがあれば、その `baseRefName` で同じように下へたどり、無くなるまで繰り返す（一番下のPRの `baseRefName` がstackのtrunk）。上のPRも同様に上へたどる。どれかで2件以上返ったら、stackが枝分かれしているので、停止して伝える。
+下のPRがあれば、その `baseRefName` で同じように下へたどり、無くなるまで繰り返す（一番下のPRの `baseRefName` がstackのtrunk）。上も同様にたどる。どれかで2件以上返ったら、stackが枝分かれしているので、停止して伝える。
 
 分割後は A ← B1 ← B2 ← C の形にする（B1 = 分割した後のB）。次の2つは別々に判定する。
 
@@ -20,7 +20,7 @@ gh pr list --head <baseRefName> --state open --json number,baseRefName   # 下�
 
 ```bash
 gh pr edit <上のPRの番号> --base <一番上の新しいブランチ>
-gh stack link --base <trunk> <下のPRたち> <N> <新しいブランチたち> <上のPRたち>
+gh stack link --open --base <trunk> <下のPRたち> <N> <新しいブランチたち> <上のPRたち>
 ```
 
 ## Step 4でpushが失敗したら

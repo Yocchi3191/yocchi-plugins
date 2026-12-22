@@ -19,10 +19,10 @@ git push --force-with-lease=<headRefName>:<headRefOid> origin <headRefName>
 ## Step 6: stackにしてPRを作る
 
 ```bash
-gh stack link --base <baseRefName> <N> <headRefName>-2 <headRefName>-3 ...
+gh stack link --open --base <baseRefName> <N> <headRefName>-2 <headRefName>-3 ...
 ```
 
-`--open` は付けない。新しいPRは **Draftのまま**にする（`isDraft` が `false` なら `gh pr ready --undo <番号>`）。baseが1つ下のブランチになっているか確かめる。上にPRが積んである場合は、先にそのbaseを付け替える（`references/recovery.md`）。
+baseが1つ下のブランチになっているか確かめる。上にPRが積んである場合は、先にそのbaseを付け替える（`references/recovery.md`）。
 
 ## Step 7: PRの本文を書く
 

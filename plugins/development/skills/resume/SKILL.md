@@ -1,6 +1,6 @@
 ---
 name: resume
-description: 途中の作業を再開するときに、いま何が途中で、何から着手できるかを知りたいときに使う（新しく始めるときは `start`） — 例:「どこまでやったっけ」「続きから始めたい」「resumeして」。ブランチ・差分・Draft PR・issueのREQ・テスト・ADRメモ・行動ログを読み、食い違いを根拠付きで並べ、着手の候補を2〜3個出す。要約は書かず、何も保存せず、選ぶのはユーザーである。
+description: 途中の作業を再開するときに、いま何が途中で、何から着手できるかを知りたいときに使う（新しく始めるときは `start`） — 例:「どこまでやったっけ」「続きから始めたい」「resumeして」。ブランチ・差分・PR・issueのREQ・テスト・ADRメモ・行動ログを読み、食い違いを根拠付きで並べ、着手の候補を2〜3個出す。要約は書かず、何も保存せず、選ぶのはユーザーである。
 ---
 
 # Resume
@@ -16,7 +16,7 @@ description: 途中の作業を再開するときに、いま何が途中で、�
 ```bash
 git branch --show-current
 gh repo view --json defaultBranchRef -q .defaultBranchRef.name
-gh pr list --head "$(git branch --show-current)" --state all --json number,title,isDraft,state
+gh pr list --head "$(git branch --show-current)" --state all --json number,title,state
 ```
 
 2行目の出力を、以降`<default>`として使う。
