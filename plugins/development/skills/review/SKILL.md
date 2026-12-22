@@ -22,15 +22,20 @@ description: 作業ブランチの変更やPRをレビューしてほしいと�
 | 順 | 呼び出すもの                             | ローカル     | PR1回目                | PR2回目             |
 | -- | ---------------------------------------- | ------------ | ---------------------- | ------------------- |
 | 1  | 独自観点レビュアー（`development:reviewer`） | 呼ばない     | 呼ぶ                   | 呼ぶ                |
-| 2  | /code-review（引数）                     | medium --fix | medium --fix --comment | low --fix --comment |
-| 3  | /simplify                                | 呼ぶ         | 呼ぶ                   | 呼ぶ                |
-| 4  | /run                                     | 呼ぶ         | 呼ぶ                   | 呼ぶ                |
+| 2  | 読み直し（`development:proofreader`）    | 呼ばない     | 呼ぶ                   | 呼ぶ                |
+| 3  | /code-review（引数）                     | medium --fix | medium --fix --comment | low --fix --comment |
+| 4  | /simplify                                | 呼ぶ         | 呼ぶ                   | 呼ぶ                |
+| 5  | /run                                     | 呼ぶ         | 呼ぶ                   | 呼ぶ                |
 
 ## 独自観点レビュアー
 
 - `references/prepare.md` に従って入力を用意して渡す。
-- `レビュー作業: 中断(PR品質基準未達)` を返したら、2以降は実行せず、`# レビューサマリの投稿（PRのみ）`に移る。ユーザーには、PR品質が基準未満で中断したことと、`development:split-pr`でPR分割ができる旨を報告する。
+- `レビュー作業: 中断(PR品質基準未達)` を返したら、以降は実行せず、`# レビューサマリの投稿（PRのみ）`に移る。ユーザーには、PR品質が基準未満で中断したことと、`development:split-pr`でPR分割ができる旨を報告する。
 - 指摘は修正せず、サマリにそのまま載せる。直すかどうかは人間が決める。
+
+## 読み直し
+
+`references/readability.md` に従う。
 
 ## /code-review の対象
 

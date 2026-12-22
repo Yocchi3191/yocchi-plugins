@@ -31,7 +31,7 @@ gh issue list --repo Yocchi3191/yocchi-plugins --search "<keywords>" --state all
 
 ## Step 3: 内容を提示し、承認を得る
 
-`issue-template.md`（このskillのディレクトリ内）を埋めたタイトル・本文案を呼び出し元に見せる。**明示的な承認を得るまでissueは作成しない・コメントも投稿しない。** 内容の修正依頼があれば反映してから再度見せる。
+`issue-template.md`（このskillのディレクトリ内）を埋め、本文案（コメントの場合はコメント案）をプラグインのルートの `references/proofread.md` に従って読み直してから、タイトルと本文案を呼び出し元に見せる。**明示的な承認を得るまでissueは作成しない・コメントも投稿しない。** 内容の修正依頼があれば反映してから再度見せる。
 
 ## Step 4: ラベルを用意する
 

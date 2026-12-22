@@ -8,7 +8,7 @@ Step 4（PR作成）とStep 5（ADRメモ削除）の手順。
 - **差分:** `git fetch origin <base-branch>` のうえで `git diff origin/<base-branch>...HEAD`
 - **PRタイトル:** 要約、またはissueのタイトルから導く
 
-本文はバッククォートや引用符を含みうるので、シェルに埋め込まず、リポジトリ外の一時ファイルに書いて渡す。
+本文はバッククォートや引用符を含みうるので、シェルに埋め込まず、リポジトリ外の一時ファイルに書いて渡す。作成の前に、プラグインのルートの `references/proofread.md` を読んで本文を読み直す。
 
 ```bash
 gh pr create --base <base-branch> --title "<title>" --body-file <一時ファイル>
