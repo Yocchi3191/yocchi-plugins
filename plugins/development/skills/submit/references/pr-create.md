@@ -1,6 +1,6 @@
-Step 4（Draft PR作成）とStep 5（ADRメモ削除）の手順。
+Step 4（PR作成）とStep 5（ADRメモ削除）の手順。
 
-### Draft PR作成
+### PR作成
 
 `skills/submit/pr-template.md`（この `references/` の1つ上） を読み、プレースホルダを埋める。PR本文の構造と各欄の埋め方は、テンプレートの注釈だけを正とし、ここに重ねて書かない。作業メモの文面はそのまま貼らず、該当欄に合う形に整理する。
 
@@ -11,10 +11,10 @@ Step 4（Draft PR作成）とStep 5（ADRメモ削除）の手順。
 本文はバッククォートや引用符を含みうるので、シェルに埋め込まず、リポジトリ外の一時ファイルに書いて渡す。
 
 ```bash
-gh pr create --draft --base <base-branch> --title "<title>" --body-file <一時ファイル>
+gh pr create --base <base-branch> --title "<title>" --body-file <一時ファイル>
 ```
 
-作成後、一時ファイルを削除し、PRのURLを報告する。**`gh pr ready` は絶対に実行しない**（レビュー可能状態への変換は人間が行う）。`gh pr create` が失敗したら、Step 5へ進まず停止する（ADRメモの内容がPRに残らないまま消さないため）。
+作成後、一時ファイルを削除し、PRのURLを報告する。`gh pr create` が失敗したら、Step 5へ進まず停止する（ADRメモの内容がPRに残らないまま消さないため）。
 
 ### ADRメモ削除
 
