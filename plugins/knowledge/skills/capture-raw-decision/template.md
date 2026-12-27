@@ -2,7 +2,7 @@
 type: raw-decision
 timestamp: <YYYY-MM-DDTHH:mm:ss>
 sources: []
-result: <ok | NG | unverified | none | unsure>
+result: <ok | NG | unverified | none>
 decided_by: <user | ai>
 ---
 
