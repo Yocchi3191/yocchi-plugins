@@ -20,7 +20,4 @@ description: 生の判断の記録（raw-decision）から、プロジェクト�
 
 - ファイル名は `YYYY-MM-DD_HHmmSS_概要.md`。日時は、生の記録のファイル名から引き継ぐ。概要は、生のファイル名の語句から、プロジェクト特有の語を一般語に直して付ける。出力先に同名があれば上書きせず、拡張子の前に `_2`、`_3` を付ける
 - 中身は `template.md` の構造に沿って書く。`<...>` は中身に置き換え、並んだ値から選ぶ項目は1つにする
-- `timestamp`、`result`、`decided_by` は、生の記録の値をそのまま引き継ぐ（変えない）
-- `source` は、生の記録のファイル名。`refined_by` は `ai` のまま残す（Claudeが書き起こした印）
-- `use_for_tendency`（傾向をまとめる材料に使うか）は、`decided_by` が `ai` なら `false`、`user` なら `true`
-- `tags` は、`references/generalize.md` の手順で決める
+- 引き継ぐ値と、`source`・`refined_by`・`use_for_tendency`・`tags` の書き方は、`references/fields.md` に従う
