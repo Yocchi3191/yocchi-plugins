@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # 未加工の生（対応する加工済みの記録がない生）のファイル名を、1行ずつ出力する。
+# 生は capture-raw-decision が作る raw-decision の `.md`、加工済みは refine-decision が作る decision-record の `.md`。
 #
 # 使い方: list-unrefined.sh <生の置き場> <加工済みの置き場>
 # 判定: 加工済みのフロントマターの `source:`（元の生のファイル名）に載っていない生を、未加工とする。
