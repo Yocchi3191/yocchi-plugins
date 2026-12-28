@@ -15,7 +15,7 @@
 ```
 傾向ストックのリポジトリで、knowledge プラグインの refine-pending を、
 生の置き場=raw/、加工済みの置き場=refined/ で実行してください。
-実行後、refined/ に増えたファイルがあれば、main に commit して push してください。
+実行後、refined/ に増えたファイルがあれば（途中で切れたものは skill が消します）、まとめて1回、main に commit して push してください。
 push が拒否されたら、取り込んで（pull --rebase）から再度 push してください。3回失敗したら、そこで終えて失敗を報告してください。
 コミットメッセージは「feat: 加工済みの判断をN件追加する」（N は refine-pending が報告した成功件数）とします。
 ```
