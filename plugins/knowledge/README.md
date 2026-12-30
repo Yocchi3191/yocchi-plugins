@@ -15,7 +15,7 @@ gitleaks が無いときも、安全側に倒して push しない。次のど�
 - Windows（winget）: `winget install gitleaks.gitleaks`
 - macOS: `brew install gitleaks`
 
-検査のルールは `hooks/gitleaks.toml`（既定ルールに、メールと絶対パスを足したもの）。
+検査のルールは、`hooks/gitleaks.toml`（gitleaks の既定ルール）と `hooks/gitleaks-pii.toml`（メールと絶対パス）。
 禁止語の検査は、hook では行わない。
 
 ## テスト

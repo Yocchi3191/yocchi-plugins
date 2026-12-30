@@ -1,0 +1,14 @@
+# メールと、ユーザー名入りの絶対パスのルール。
+# 既定ルールとは別の設定にしてある（既定の許可リストが、/home/<名前>/ の一致を除外してしまうため）。
+
+[[rules]]
+id = "stock-email"
+description = "メールアドレス"
+regex = '''[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}'''
+keywords = ["@"]
+
+[[rules]]
+id = "stock-abs-path"
+description = "ユーザー名を含む絶対パス"
+regex = '''(?i)(?:[a-z]:\\Users\\|/home/|/Users/)[^\\/\s]+[\\/]'''
+keywords = ["users", "home"]

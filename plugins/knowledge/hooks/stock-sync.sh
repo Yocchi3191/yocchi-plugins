@@ -47,14 +47,17 @@ scan() {
   g rev-parse '@{u}' >/dev/null 2>&1 || { found="upstream が無いので、未pushの範囲を決められない"; return 2; }
   tmp=$(mktemp -d) || { found="一時フォルダを作れない"; return 2; }
   printf '%s' '{{ range . }}{{ .File }}:{{ .StartLine }}:{{ .RuleID }}{{ "\n" }}{{ end }}' > "$tmp/t.tmpl"
-  local opts=(--no-banner --exit-code 2 --config "$here/gitleaks.toml" --report-format template --report-template "$tmp/t.tmpl")
-  if [ -d "$dir/stock/raw" ]; then
-    "$gl" dir "$dir/stock/raw" "${opts[@]}" --report-path "$tmp/r1" >/dev/null 2>&1; rc=$?
-    [ "$rc" = 0 ] || [ "$rc" = 2 ] || { rm -rf "$tmp"; found="gitleaks dir が失敗した（終了コード $rc）"; return 2; }
-  fi
-  "$gl" git "$dir" "${opts[@]}" --log-opts="@{u}..HEAD -- stock/raw" --report-path "$tmp/r2" >/dev/null 2>&1; rc=$?
-  [ "$rc" = 0 ] || [ "$rc" = 2 ] || { rm -rf "$tmp"; found="gitleaks git が失敗した（終了コード $rc）"; return 2; }
-  raw=$(cat "$tmp/r1" "$tmp/r2" 2>/dev/null | tr '\\' '/' | sed 's#^.*stock/raw/#stock/raw/#' | sort -u)
+  local cfg i=0 opts
+  for cfg in gitleaks.toml gitleaks-pii.toml; do
+    opts=(--no-banner --exit-code 2 --config "$here/$cfg" --report-format template --report-template "$tmp/t.tmpl")
+    if [ -d "$dir/stock/raw" ]; then
+      "$gl" dir "$dir/stock/raw" "${opts[@]}" --report-path "$tmp/r$((i+=1))" >/dev/null 2>&1; rc=$?
+      [ "$rc" = 0 ] || [ "$rc" = 2 ] || { rm -rf "$tmp"; found="gitleaks dir が失敗した（終了コード $rc）"; return 2; }
+    fi
+    "$gl" git "$dir" "${opts[@]}" --log-opts="@{u}..HEAD -- stock/raw" --report-path "$tmp/r$((i+=1))" >/dev/null 2>&1; rc=$?
+    [ "$rc" = 0 ] || [ "$rc" = 2 ] || { rm -rf "$tmp"; found="gitleaks git が失敗した（終了コード $rc）"; return 2; }
+  done
+  raw=$(cat "$tmp"/r? 2>/dev/null | tr '\\' '/' | sed 's#^.*stock/raw/#stock/raw/#' | sort -u)
   rm -rf "$tmp"
   [ -n "$raw" ] || { found=; return 0; }
   found=$(printf '%s\n' "$raw" | sed -e 's#:stock-email$#:メール#' -e 's#:stock-abs-path$#:パス#' -e '/:\(メール\|パス\)$/!s#:[^:]*$#:キー#')
