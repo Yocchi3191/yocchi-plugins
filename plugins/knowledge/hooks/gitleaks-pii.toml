@@ -1,0 +1,29 @@
+# 判断ストックの push 前検査（stock-sync.sh）で使う、gitleaks の独自ルール。
+# メール、ユーザー名入りの絶対パス、秘密鍵のヘッダ行、Authorization ヘッダを検出する（id の stock- は判断ストックの意味）。
+# gitleaks の既定ルールとは別の設定にしてある。実機で、既定ルールと一緒に使うと /home/<名前>/ だけが
+# 検出されなかったため（原因の許可リストは未特定）。stock-sync.sh が、gitleaks.toml（既定ルール）と、
+# このファイルの2つの設定で、それぞれ検査する。
+
+[[rules]]
+id = "stock-email"
+description = "メールアドレス"
+regex = '''[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}'''
+keywords = ["@"]
+
+[[rules]]
+id = "stock-abs-path"
+description = "ユーザー名を含む絶対パス"
+regex = '''(?i)(?:[a-z]:\\Users\\|/home/|/Users/)[^\\/\s]+[\\/]'''
+keywords = ["users", "home"]
+
+[[rules]]
+id = "stock-private-key-header"
+description = "秘密鍵のヘッダ行"
+regex = '''-----BEGIN [A-Z ]*PRIVATE KEY-----'''
+keywords = ["private key"]
+
+[[rules]]
+id = "stock-auth-header"
+description = "Authorization ヘッダ"
+regex = '''(?i)authorization:\s*(?:bearer|basic|token)\s+\S+'''
+keywords = ["authorization"]

@@ -3,9 +3,12 @@
 #
 # 使い方: stock-sync.sh pull|push
 #   pull: セッション開始時。cloneを最新にする。
-#   push: セッション終了時。stock/raw/ の追加分を commit し、push する。
+#   push: セッション終了時。stock/raw/ を gitleaks で検査し、問題が無ければ追加分を commit し、push する。
+#         検査で引っかかった、または検査できなかったときは、commit も push もせず、
+#         clone の .git/stock-scan-blocked に、ファイル名・行番号・種別だけを書く（見つけた文字列は書かない）。
+#   pull（開始時）は、その状態ファイルがあれば、標準出力に表示する（Claude の文脈に入る）。
 # cloneの場所: ユーザーの CLAUDE.md（~/.claude/CLAUDE.md）の「判断ストック: <パス>」の行。
-#   環境変数 STOCK_DIR があれば、それを優先する。
+#   環境変数 STOCK_DIR があれば、それを優先する。CLAUDE_MD で CLAUDE.md の場所を、GITLEAKS で gitleaks の実行ファイルを差し替えられる（テスト用）。
 #   場所が無い、フォルダが無い、main でない、のときは何もしない。
 # push が拒否されたら、pull --rebase してから再度 push する（最大3回）。
 #   それでも失敗したら、commit をcloneに残す（次回の push で一緒に送る）。
@@ -25,10 +28,55 @@ g() { git -C "$dir" "$@"; }
 
 [ "$(g rev-parse --abbrev-ref HEAD 2>/dev/null)" = "main" ] || { echo "判断ストック: main ではないので同期しない" >&2; exit 0; }
 
+state="$dir/.git/stock-scan-blocked"
+
 if [ "$mode" = pull ]; then
   g pull --rebase --autostash -q || echo "判断ストック: pull に失敗した" >&2
+  if [ -f "$state" ]; then
+    echo "判断ストック: 前回の終了時、検査で止まったため push していない。直すと次の終了時に push される。"
+    cat "$state"
+  fi
   exit 0
 fi
+
+# 検査（scan の戻り値）。0=問題なし 1=見つかった 2=検査できなかった。gitleaks の終了コードとは別の値で、
+# gitleaks 側は --exit-code 2 で「見つかった」を表す（失敗は 1 になるので区別できる）。結果は $found に「ファイル:行:種別」で入る。
+here=$(cd "$(dirname "$0")" && pwd)
+scan() {
+  local gl=${GITLEAKS:-gitleaks} tmp rc raw
+  command -v "$gl" >/dev/null 2>&1 || { found="gitleaks が見つからない"; return 2; }
+  g rev-parse '@{u}' >/dev/null 2>&1 || { found="upstream が無いので、未pushの範囲を決められない"; return 2; }
+  tmp=$(mktemp -d) || { found="一時フォルダを作れない"; return 2; }
+  printf '%s' '{{ range . }}{{ .File }}:{{ .StartLine }}:{{ .RuleID }}{{ "\n" }}{{ end }}' > "$tmp/t.tmpl" || { rm -rf "$tmp"; found="検査用の一時ファイルを書けない"; return 2; }
+  local cfg i=0 opts
+  for cfg in gitleaks.toml gitleaks-pii.toml; do
+    opts=(--no-banner --exit-code 2 --config "$here/$cfg" --report-format template --report-template "$tmp/t.tmpl")
+    if [ -d "$dir/stock/raw" ]; then
+      "$gl" dir "$dir/stock/raw" "${opts[@]}" --report-path "$tmp/r$((i+=1))" >/dev/null 2>&1; rc=$?
+      [ "$rc" = 0 ] || [ "$rc" = 2 ] || { rm -rf "$tmp"; found="gitleaks dir が失敗した（終了コード $rc）"; return 2; }
+    fi
+    "$gl" git "$dir" "${opts[@]}" --log-opts="@{u}..HEAD -- stock/raw" --report-path "$tmp/r$((i+=1))" >/dev/null 2>&1; rc=$?
+    [ "$rc" = 0 ] || [ "$rc" = 2 ] || { rm -rf "$tmp"; found="gitleaks git が失敗した（終了コード $rc）"; return 2; }
+  done
+  raw=$(cat "$tmp"/r? 2>/dev/null | tr '\\' '/' | sed 's#^.*stock/raw/#stock/raw/#' | sort -u)
+  rm -rf "$tmp"
+  [ -n "$raw" ] || { found=; return 0; }
+  # メール・パス以外のルール（キー・トークン・秘密鍵・Authorization ヘッダ）は、すべて「キー」と表示する
+  found=$(printf '%s\n' "$raw" | sed -e 's#:stock-email$#:メール#' -e 's#:stock-abs-path$#:パス#' -e '/:\(メール\|パス\)$/!s#:[^:]*$#:キー#')
+  return 1
+}
+
+found=
+scan; rc=$?
+if [ "$rc" != 0 ]; then
+  if [ "$rc" = 1 ]; then echo "判断ストック: 危ない情報が見つかったので push しない（ファイル:行:種別）" >&2
+  else echo "判断ストック: 検査できなかったので push しない" >&2; fi
+  printf '%s\n' "$found" >&2
+  [ "$rc" = 1 ] && echo "（commit 済みで未 push の分に入っている場合は、ファイルを直しても止まり続ける。その commit を手で直す）" >&2
+  printf '%s\n' "$found" > "$state"
+  exit 0
+fi
+rm -f "$state"
 
 if [ -n "$(g status --porcelain -- stock/raw)" ]; then
   g add stock/raw

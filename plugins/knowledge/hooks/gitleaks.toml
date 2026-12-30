@@ -1,0 +1,4 @@
+# 判断ストックのpush前検査で使う gitleaks の設定（キー・トークン・秘密鍵・Authorization ヘッダなど）。
+# メールと絶対パスは gitleaks-pii.toml で検査する。
+[extend]
+useDefault = true
