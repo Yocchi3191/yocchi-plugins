@@ -47,7 +47,7 @@ scan() {
   command -v "$gl" >/dev/null 2>&1 || { found="gitleaks が見つからない"; return 2; }
   g rev-parse '@{u}' >/dev/null 2>&1 || { found="upstream が無いので、未pushの範囲を決められない"; return 2; }
   tmp=$(mktemp -d) || { found="一時フォルダを作れない"; return 2; }
-  printf '%s' '{{ range . }}{{ .File }}:{{ .StartLine }}:{{ .RuleID }}{{ "\n" }}{{ end }}' > "$tmp/t.tmpl"
+  printf '%s' '{{ range . }}{{ .File }}:{{ .StartLine }}:{{ .RuleID }}{{ "\n" }}{{ end }}' > "$tmp/t.tmpl" || { rm -rf "$tmp"; found="検査用の一時ファイルを書けない"; return 2; }
   local cfg i=0 opts
   for cfg in gitleaks.toml gitleaks-pii.toml; do
     opts=(--no-banner --exit-code 2 --config "$here/$cfg" --report-format template --report-template "$tmp/t.tmpl")

@@ -11,7 +11,9 @@
 次のセッション開始時に表示される。該当箇所を直すと、次の終了時に通常どおり push され、状態ファイルは消える。
 ただし、見つかったものが commit 済みで未 push の分に入っているときは、ファイルを直しても止まり続ける。その commit を手で直す（例: `git reset --soft @{u}` で戻して直す）。
 
-gitleaks が無い、upstream が無い、gitleaks の実行に失敗した、のように検査できないときも、安全側に倒して push しない。次のどれかで導入する。
+検査の対象は、作業ツリーの `stock/raw/` 全体と、commit 済みで未 push の分。すでに push 済みの古いファイルに該当箇所があると、直すまで毎回止まる。
+
+gitleaks が無い、upstream が無い、gitleaks の実行に失敗した、のように検査できないときも、安全側に倒して push しない。gitleaks は 8.19 以上が要る（`dir` と `git` のサブコマンドを使うため）。次のどれかで導入する。
 
 - Windows（scoop）: `scoop install gitleaks`
 - Windows（winget）: `winget install gitleaks.gitleaks`
