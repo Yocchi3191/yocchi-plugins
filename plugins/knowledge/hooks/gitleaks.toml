@@ -1,0 +1,16 @@
+# 判断ストックのpush前検査で使う gitleaks の設定。
+# 既定のルール（キー・トークン・秘密鍵・Authorization ヘッダなど）に、メールとユーザー名入りの絶対パスを足す。
+[extend]
+useDefault = true
+
+[[rules]]
+id = "stock-email"
+description = "メールアドレス"
+regex = '''[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}'''
+keywords = ["@"]
+
+[[rules]]
+id = "stock-abs-path"
+description = "ユーザー名を含む絶対パス"
+regex = '''(?i)(?:[a-z]:\\Users\\|/home/|/Users/)[^\\/\s]+[\\/]'''
+keywords = ["users", "home"]
