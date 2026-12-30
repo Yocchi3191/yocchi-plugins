@@ -44,7 +44,7 @@ echo "OK: 失敗しても記録は残り、次回に送られる"
 command -v gitleaks >/dev/null 2>&1 || fail "gitleaks が無いので検査のテストを走らせられない"
 remote_has() { git -C "$t/remote.git" ls-tree -r --name-only main | grep -q "$1"; }
 state="$t/a/.git/stock-scan-blocked"
-tok="ghp_abcdefghijklmnopqrstuvwxyz0123456789"
+tok="ghp_Xk9fQ2LmZpR7vT4nB8wYc1HdJ6sAeU3oGqVi"
 
 # REQ-1,2,4,5,6,9,11: キーの形が見つかると、commit も push もせず、文字列は出さず、ファイルは残り、終了コードは0
 echo "token=$tok" > "$t/a/stock/raw/k1.md"
