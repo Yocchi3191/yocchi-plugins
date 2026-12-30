@@ -8,7 +8,7 @@
 #         clone の .git/stock-scan-blocked に、ファイル名・行番号・種別だけを書く（見つけた文字列は書かない）。
 #   pull（開始時）は、その状態ファイルがあれば、標準出力に表示する（Claude の文脈に入る）。
 # cloneの場所: ユーザーの CLAUDE.md（~/.claude/CLAUDE.md）の「判断ストック: <パス>」の行。
-#   環境変数 STOCK_DIR があれば、それを優先する。
+#   環境変数 STOCK_DIR があれば、それを優先する。CLAUDE_MD で CLAUDE.md の場所を、GITLEAKS で gitleaks の実行ファイルを差し替えられる（テスト用）。
 #   場所が無い、フォルダが無い、main でない、のときは何もしない。
 # push が拒否されたら、pull --rebase してから再度 push する（最大3回）。
 #   それでも失敗したら、commit をcloneに残す（次回の push で一緒に送る）。
@@ -39,7 +39,8 @@ if [ "$mode" = pull ]; then
   exit 0
 fi
 
-# 検査。0=問題なし 1=見つかった 2=検査できなかった。結果は $found に「ファイル:行:種別」で入る。
+# 検査（scan の戻り値）。0=問題なし 1=見つかった 2=検査できなかった。gitleaks の終了コードとは別の値で、
+# gitleaks 側は --exit-code 2 で「見つかった」を表す（失敗は 1 になるので区別できる）。結果は $found に「ファイル:行:種別」で入る。
 here=$(cd "$(dirname "$0")" && pwd)
 scan() {
   local gl=${GITLEAKS:-gitleaks} tmp rc raw
@@ -60,6 +61,7 @@ scan() {
   raw=$(cat "$tmp"/r? 2>/dev/null | tr '\\' '/' | sed 's#^.*stock/raw/#stock/raw/#' | sort -u)
   rm -rf "$tmp"
   [ -n "$raw" ] || { found=; return 0; }
+  # メール・パス以外のルール（キー・トークン・秘密鍵・Authorization ヘッダ）は、すべて「キー」と表示する
   found=$(printf '%s\n' "$raw" | sed -e 's#:stock-email$#:メール#' -e 's#:stock-abs-path$#:パス#' -e '/:\(メール\|パス\)$/!s#:[^:]*$#:キー#')
   return 1
 }
@@ -70,6 +72,7 @@ if [ "$rc" != 0 ]; then
   if [ "$rc" = 1 ]; then echo "判断ストック: 危ない情報が見つかったので push しない（ファイル:行:種別）" >&2
   else echo "判断ストック: 検査できなかったので push しない" >&2; fi
   printf '%s\n' "$found" >&2
+  [ "$rc" = 1 ] && echo "（commit 済みで未 push の分に入っている場合は、ファイルを直しても止まり続ける。その commit を手で直す）" >&2
   printf '%s\n' "$found" > "$state"
   exit 0
 fi

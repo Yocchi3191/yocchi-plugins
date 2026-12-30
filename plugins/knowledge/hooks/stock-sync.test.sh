@@ -41,9 +41,13 @@ git -C "$t/remote.git" ls-tree -r --name-only main | grep -q r4.md || fail "r4�
 echo "OK: 失敗しても記録は残り、次回に送られる"
 
 # ---- issue #246: push前の検査（gitleaks が入った環境で走らせる） ----
+# REQ の中身は issue #246 の本文を参照。要約: REQ-1 未push分も検査 / REQ-2,3 キー・メール・パスの検出 /
+# REQ-4,5,6 止めて場所を示し、文字列は出さず、ファイルは残す / REQ-7 問題なしなら push / REQ-8 検査できなければ push しない /
+# REQ-9 終了コード0 / REQ-10 50秒以内（hook の timeout） / REQ-11,12,13 状態ファイルの書き込み・表示・削除
 command -v gitleaks >/dev/null 2>&1 || fail "gitleaks が無いので検査のテストを走らせられない"
 remote_has() { git -C "$t/remote.git" ls-tree -r --name-only main | grep -q "$1"; }
 state="$t/a/.git/stock-scan-blocked"
+# ダミーのキー。連番のような文字列は、gitleaks がダミーとみなして検出しないので、ばらつきのある文字列にする
 tok="ghp_Xk9fQ2LmZpR7vT4nB8wYc1HdJ6sAeU3oGqVi"
 
 # REQ-1,2,4,5,6,9,11: キーの形が見つかると、commit も push もせず、文字列は出さず、ファイルは残り、終了コードは0
@@ -68,7 +72,7 @@ remote_has k1.md || fail "直したのに push されない"
 [ ! -f "$state" ] || fail "状態ファイルが消えない"
 echo "OK: 直すと push され、状態が消える（REQ-7,13）"
 
-# REQ-3: メールと、ユーザー名入りの絶対パス
+# REQ-2,3: メール、ユーザー名入りの絶対パス、秘密鍵のヘッダ行、Authorization ヘッダ
 printf 'mail me: someone@example.com\n' > "$t/a/stock/raw/m1.md"
 out=$(STOCK_DIR="$t/a" bash "$sync" push 2>&1)
 echo "$out" | grep -q 'm1.md:1:メール' || fail "メールを検出しない: $out"
@@ -79,7 +83,14 @@ for p in 'C:\Users\taro\x' '/home/taro/x' '/Users/taro/x'; do
   echo "$out" | grep -q 'p1.md:1:パス' || fail "パス $p を検出しない: $out"
 done
 rm "$t/a/stock/raw/p1.md"
-echo "OK: メール・パスを検出する（REQ-3）"
+printf -- '-----BEGIN RSA PRIVATE KEY-----\n' > "$t/a/stock/raw/h1.md"
+out=$(STOCK_DIR="$t/a" bash "$sync" push 2>&1)
+echo "$out" | grep -q 'h1.md:1:キー' || fail "秘密鍵のヘッダ行を検出しない: $out"
+printf 'Authorization: Bearer abc123def456\n' > "$t/a/stock/raw/h1.md"
+out=$(STOCK_DIR="$t/a" bash "$sync" push 2>&1)
+echo "$out" | grep -q 'h1.md:1:キー' || fail "Authorization ヘッダを検出しない: $out"
+rm "$t/a/stock/raw/h1.md"
+echo "OK: メール・パス・秘密鍵のヘッダ行・Authorization ヘッダを検出する（REQ-2,3）"
 
 # REQ-1: commit 済みで未pushの分も検査する
 echo "token=$tok" > "$t/a/stock/raw/k2.md"
@@ -98,7 +109,7 @@ remote_has n1.md && fail "検査できないのに push された"
 echo "$out" | grep -q 'gitleaks が見つからない' || fail "理由が出ない: $out"
 echo "OK: 検査できなければ push しない（REQ-8）"
 
-# REQ-7,10: 何も無ければ、これまでどおり push され、50秒に収まる
+# REQ-7,10: 何も無ければ、これまでどおり push され、hook の timeout（50秒）に収まる
 s=$(date +%s)
 STOCK_DIR="$t/a" bash "$sync" push
 [ $(( $(date +%s) - s )) -lt 50 ] || fail "検査が50秒を超えた"
