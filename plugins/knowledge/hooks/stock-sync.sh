@@ -53,7 +53,7 @@ if [ "$mode" = pull ]; then
   if [ "$waiting" != 0 ] || [ "$unpushed" != 0 ]; then
     echo "判断ストック: 処理待ちの会話の記録が ${waiting} 件、未 push の生が ${unpushed} 件ある。"
     q list | sed 's/^/  処理待ち: /'
-    echo "指示: 処理待ちの記録ごとに、確認せずに、bash \"$here/stock-sync.sh\" extract <識別子> <番号> を読み（番号は 1 から。先頭の「# 抜粋 n/N」で総数が分かる）、capture-raw-decision に渡して生を作る。全抜粋のあとに bash \"$here/stock-sync.sh\" done <識別子> を実行する。生を書いたら bash \"$here/stock-sync.sh\" push を実行する（検査を通ったものだけが push される）。"
+    echo "指示: 処理待ちの記録ごとに、確認せずに、bash \"$here/stock-sync.sh\" extract <識別子> <番号> を読み（番号は 1 から。先頭の「# 抜粋 n/N」で総数が分かる）、capture-raw-decision に渡して生を作る。全抜粋のあとに、判断が無かった記録も含めて、bash \"$here/stock-sync.sh\" done <識別子> を実行する（実行しないと、毎回再び処理される）。生を書いたら bash \"$here/stock-sync.sh\" push を実行する（検査を通ったものだけが push される）。"
   fi
   exit 0
 fi
