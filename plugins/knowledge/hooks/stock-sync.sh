@@ -45,7 +45,7 @@ esac
 if [ "$mode" = pull ]; then
   g pull --rebase --autostash -q || echo "判断ストック: pull に失敗した" >&2
   if [ -f "$state" ]; then
-    echo "判断ストック: 前回の終了時、検査で止まったため push していない。直すと次の終了時に push される。"
+    echo "判断ストック: 前回の終了時、検査で止まったため push していない。直して push を実行すると送られる。"
     cat "$state"
   fi
   waiting=$(q count 2>/dev/null || echo 0)
@@ -107,5 +107,5 @@ for _ in 1 2 3; do
   g push -q && exit 0
   g pull --rebase --autostash -q || break
 done
-echo "判断ストック: push に失敗した。commit は残してあり、次回の終了時に再び push する" >&2
+echo "判断ストック: push に失敗した。commit は残してあり、次に push を実行したときに再び送る" >&2
 exit 0

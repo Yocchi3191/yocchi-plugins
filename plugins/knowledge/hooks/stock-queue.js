@@ -38,8 +38,7 @@ try {
     if (!d.session_id || !d.transcript_path) throw new Error('session_id か transcript_path が無い');
     const rows = read();
     if (!rows.some((r) => r[0] === d.session_id)) {
-      rows.push([d.session_id, d.transcript_path, new Date().toISOString()]);
-      write(rows);
+      fs.appendFileSync(file, [d.session_id, d.transcript_path, new Date().toISOString()].join('\t') + '\n');
     }
   } else if (cmd === 'count') {
     console.log(read().length);
