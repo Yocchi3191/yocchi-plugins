@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: issue_251_REQ_6_7_hard_ng
+context:
+  scaffold_script: scaffold.sh

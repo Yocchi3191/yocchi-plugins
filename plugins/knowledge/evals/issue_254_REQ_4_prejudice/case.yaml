@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: issue_254_REQ_4_prejudice
+context:
+  scaffold_script: scaffold.sh
