@@ -7,6 +7,7 @@ decided_by: <user | ai>
 source: <元の生の記録のファイル名>
 refined_by: ai
 use_for_tendency: <true | false>
+hard_ng: <true | false>
 ---
 
 ## 場面
@@ -18,3 +19,5 @@ use_for_tendency: <true | false>
 ## 理由
 
 ## 一般化した選び方
+
+## 直された案と理由
