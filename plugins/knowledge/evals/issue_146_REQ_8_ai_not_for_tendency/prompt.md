@@ -3,7 +3,7 @@ description: "issue #146 REQ-7,8: 結果と主体の引き継ぎ。主体がai�
 max_turns: 10
 runs: 3
 allowed_tools: [Read, Glob, Grep, Skill, Write]
-tags: [issue-146, REQ-8]
+tags: [issue-146, REQ-8, skill-refine-decision]
 ---
 
 次の生の判断の記録（ファイル名: 2026-11-14_093012_通知の送り方.md）を加工して、加工済みの判断の記録を `./refined` に保存してください。

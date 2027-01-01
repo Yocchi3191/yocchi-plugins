@@ -3,7 +3,7 @@ description: "issue #151 REQ-11: 過去の資料から拾う判断は、大き�
 max_turns: 10
 runs: 3
 allowed_tools: [Read, Glob, Grep, Skill, Write]
-tags: [issue-151, REQ-11, REQ-12]
+tags: [issue-151, REQ-11, REQ-12, skill-capture-raw-decision]
 ---
 
 次の資料（過去のissue #12 の本文）から、判断を、生の判断として `./raw` に保存してください。日時は 2026-11-14 09:30:12 です。

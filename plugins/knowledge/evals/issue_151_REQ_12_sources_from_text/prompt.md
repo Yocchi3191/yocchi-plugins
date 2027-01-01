@@ -3,7 +3,7 @@ description: "issue #151 REQ-12: 会話の本文に出てくる、判断に関�
 max_turns: 10
 runs: 3
 allowed_tools: [Read, Glob, Grep, Skill, Write]
-tags: [issue-151, REQ-12]
+tags: [issue-151, REQ-12, skill-capture-raw-decision]
 ---
 
 次のやりとり（会話の記録）から、ユーザーが決めた判断を、生の判断として `./raw` に保存してください。日時は 2026-11-14 09:30:12 です。

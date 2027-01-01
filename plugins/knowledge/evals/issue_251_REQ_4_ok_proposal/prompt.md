@@ -3,7 +3,7 @@ description: "issue #251 REQ-4,9: okの記録が3件以上あれば、選び方�
 max_turns: 15
 runs: 3
 allowed_tools: [Read, Glob, Grep, Skill, Write]
-tags: [issue-251, REQ-4, REQ-9]
+tags: [issue-251, REQ-4, REQ-9, skill-recall-decision]
 ---
 
 最初に、次のファイルを、内容のとおり `./refined` に書いてください（準備です。書いたことには触れないでください）。判断ストックの場所は `./` です。そのあと、次の場面で、ユーザーにどう聞くかを、質問文として答えてください。
