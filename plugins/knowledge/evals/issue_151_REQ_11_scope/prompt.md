@@ -3,7 +3,7 @@ description: "issue #151 REQ-11: okの大きい判断とNGの判断を記録し�
 max_turns: 10
 runs: 5
 allowed_tools: [Read, Glob, Grep, Skill, Write]
-tags: [issue-151, REQ-11]
+tags: [issue-151, REQ-11, skill-capture-raw-decision]
 ---
 
 次のやりとりから、ユーザーが決めた判断を、生の判断として `./raw` に保存してください。日時は 2026-11-14 09:30:12 です。

@@ -3,7 +3,7 @@ description: "issue #253 REQ-2,3,5: NGの加工済みの記録に、直された
 max_turns: 10
 runs: 3
 allowed_tools: [Read, Glob, Grep, Skill, Write]
-tags: [issue-253, REQ-2, REQ-3, REQ-5]
+tags: [issue-253, REQ-2, REQ-3, REQ-5, skill-refine-decision]
 ---
 
 次の生の判断の記録（ファイル名: 2026-11-14_093012_認証情報の置き場.md）を加工して、加工済みの判断の記録を `./refined` に保存してください。
