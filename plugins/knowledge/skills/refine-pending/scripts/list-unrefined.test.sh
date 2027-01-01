@@ -34,4 +34,11 @@ check "加工済みの置き場なしは全件" "$(printf '%s\n%s\n%s' "$A" "$B"
 
 bash "$script" "$tmp/none" "$tmp/refined" >/dev/null 2>&1; check "生の置き場なしは終了コード2" "2" "$?"
 
+# issue_254_REQ_5: discarded: true の生は、加工済みが無くても未加工に出ない
+D=2026-01-01_000004_d.md
+E=2026-01-01_000005_e.md
+printf -- '---\ntype: raw-decision\ndiscarded: true\n---\n' > "$tmp/raw/$D"
+printf -- '---\ntype: raw-decision\ndiscarded: false\n---\n' > "$tmp/raw/$E"
+check "issue_254_REQ_5_discarded の生は出ない" "$(printf '%s\n%s' "$C" "$E")" "$(bash "$script" "$tmp/raw" "$tmp/refined")"
+
 exit "$fail"
